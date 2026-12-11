@@ -2,10 +2,8 @@ package com.pluralsight;
 
 import org.apache.commons.dbcp2.BasicDataSource;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
-import java.sql.SQLException;
+import java.sql.*;
+import java.util.Scanner;
 
 public class NorthWindTraders {
 
@@ -20,19 +18,68 @@ public class NorthWindTraders {
         dataConnection.setUsername(System.getenv("USERNAME"));
         dataConnection.setPassword(System.getenv("PASSWORD"));
 
+        //?Creating my scanner for user inputs
+        Scanner  input = new Scanner(System.in);
+
+
         try (
                 Connection connection = dataConnection.getConnection()
         ) {
 
+         //*Creating a loop to go through my menu options
+            while(true) {
 
+                //*My Menu
+                System.out.println("""
+                        What do you want to do?
+                            1)Display All Products
+                            0)Exit the app
+                        """);
 
-
-
+                //*Creating the switch for the menu options
+                switch (input.nextInt()) {
+                    case 0 -> {
+                        System.out.println("Peace!!");
+                        System.exit(0);
+                    }
+                    case 1 -> displayAllProducts(connection);
+                }
+            }
 
         }catch (Exception e){
 
             System.out.println("Couldn't connected to the database " + e.getMessage());
         }
+
+    }
+
+    //!Creating a method that displays all products from the database
+    public static void displayAllProducts(Connection connection) throws SQLException {
+
+        //?Writing the query
+        String query = """
+                Select
+                    ProductName
+                From
+                    Products
+        """;
+
+        try (
+                PreparedStatement statement = connection.prepareStatement(query);
+                ResultSet resultSet = statement.executeQuery();
+
+                ){
+            //*Print the results of the query
+            printResults(resultSet);
+
+
+
+        }catch (SQLException e){
+            System.out.println("Couldn't get all products  " + e.getMessage());
+        }
+
+
+
 
     }
 
