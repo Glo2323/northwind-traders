@@ -33,7 +33,8 @@ public class NorthWindTraders {
                 System.out.println("""
                         What do you want to do?
                          1) Display All Products
-                         2) Display all customers
+                         2) Display all Customers
+                         3) Display all Categories
                          0) Exit the app
                         Options:""");
 
@@ -45,6 +46,7 @@ public class NorthWindTraders {
                     }
                     case 1 -> displayAllProducts(connection);
                     case 2 -> displayAllCustomers(connection);
+                    case 3 -> displayAllCategories(connection);
                 }
             }
 
@@ -117,6 +119,40 @@ public class NorthWindTraders {
 
         }catch (SQLException e){
             System.out.println("Couldn't get all customers  " + e.getMessage());
+        }
+
+
+
+
+    }
+
+
+    //!Creating a method that displays all categories from the database
+    public static void displayAllCategories(Connection connection) throws SQLException {
+
+        //?Writing the query
+        String query = """
+                Select
+                    CategoryID,
+                    CategoryName
+                From
+                    categories
+                Order By
+                     CategoryID
+        """;
+
+        try (
+                PreparedStatement statement = connection.prepareStatement(query);
+                ResultSet resultSet = statement.executeQuery();
+
+        ){
+            //*Print the results of the query
+            printResults(resultSet);
+
+
+
+        }catch (SQLException e){
+            System.out.println("Couldn't get all categories  " + e.getMessage());
         }
 
 
