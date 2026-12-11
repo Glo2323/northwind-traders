@@ -32,9 +32,10 @@ public class NorthWindTraders {
                 //*My Menu
                 System.out.println("""
                         What do you want to do?
-                            1)Display All Products
-                            0)Exit the app
-                        """);
+                         1) Display All Products
+                         2) Display all customers
+                         0) Exit the app
+                        Options:""");
 
                 //*Creating the switch for the menu options
                 switch (input.nextInt()) {
@@ -43,6 +44,7 @@ public class NorthWindTraders {
                         System.exit(0);
                     }
                     case 1 -> displayAllProducts(connection);
+                    case 2 -> displayAllCustomers(connection);
                 }
             }
 
@@ -79,6 +81,42 @@ public class NorthWindTraders {
 
         }catch (SQLException e){
             System.out.println("Couldn't get all products  " + e.getMessage());
+        }
+
+
+
+
+    }
+
+    //!Creating a method that displays all customers from the database
+    public static void displayAllCustomers(Connection connection) throws SQLException {
+
+        //?Writing the query
+        String query = """
+                Select
+                    Phone,
+                    ContactName,
+                    CompanyName,
+                    City,
+                    Country
+                From
+                    customers
+                Order By
+                     country
+        """;
+
+        try (
+                PreparedStatement statement = connection.prepareStatement(query);
+                ResultSet resultSet = statement.executeQuery();
+
+        ){
+            //*Print the results of the query
+            printResults(resultSet);
+
+
+
+        }catch (SQLException e){
+            System.out.println("Couldn't get all customers  " + e.getMessage());
         }
 
 
