@@ -35,6 +35,7 @@ public class NorthWindTraders {
                          1) Display All Products
                          2) Display all Customers
                          3) Display all Categories
+                         4) Display Products by Category Id
                          0) Exit the app
                         Options:""");
 
@@ -47,6 +48,7 @@ public class NorthWindTraders {
                     case 1 -> displayAllProducts(connection);
                     case 2 -> displayAllCustomers(connection);
                     case 3 -> displayAllCategories(connection);
+                    case 4 -> displayAllProductsByCategoryID(connection, input);
                 }
             }
 
@@ -153,6 +155,57 @@ public class NorthWindTraders {
 
         }catch (SQLException e){
             System.out.println("Couldn't get all categories  " + e.getMessage());
+        }
+
+
+
+
+    }
+
+    //!Creating a method that displays all products from the database
+    public static void displayAllProductsByCategoryID(Connection connection, Scanner scanner) throws SQLException {
+
+       scanner.nextLine();
+
+        //*Prompting users for the id
+        System.out.println("Please enter the category ID for the product:");
+        //*Storing the id for the user
+        String categoryID = scanner.nextLine();
+
+        //?Writing the query
+        String query = """
+                Select
+                    ProductID,
+                    ProductName,
+                    UnitPrice,
+                    UnitsInStock
+                From
+                    Products
+                Where
+                    CategoryID = ?
+        """;
+
+        try (
+                PreparedStatement statement = connection.prepareStatement(query);
+        ){
+            //*replace the ? in a safe way to avoid sql injection attacks
+            statement.setString(1, categoryID);
+
+            try(
+                    ResultSet resultSet = statement.executeQuery();
+                    )
+            {
+                //*Print the results of the query
+                printResults(resultSet);
+
+
+            }catch (SQLException e){
+                System.out.println("Couldn't get product by category ID  " + e.getMessage());
+            }
+
+
+        }catch (SQLException e){
+            System.out.println("Couldn't get all products  " + e.getMessage());
         }
 
 
