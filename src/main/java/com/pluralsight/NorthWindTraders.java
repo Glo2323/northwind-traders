@@ -59,7 +59,10 @@ public class NorthWindTraders {
         //?Writing the query
         String query = """
                 Select
-                    ProductName
+                    ProductID,
+                    ProductName,
+                    UnitPrice,
+                    UnitsInStock
                 From
                     Products
         """;
