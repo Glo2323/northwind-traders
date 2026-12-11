@@ -162,7 +162,7 @@ public class NorthWindTraders {
 
     }
 
-    //!Creating a method that displays all products from the database
+    //!Creating a method that displays all products from the database by the category ID
     public static void displayAllProductsByCategoryID(Connection connection, Scanner scanner) throws SQLException {
 
        scanner.nextLine();
